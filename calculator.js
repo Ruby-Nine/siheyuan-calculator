@@ -2,8 +2,8 @@ export function calculate({pepe = 1, rabbit = 1, silver = 1, m3 = 1} = {}) {
   if (![1, 2].includes(pepe) || ![rabbit, silver, m3].every(v => [0, 1, 2].includes(v))) throw new RangeError('无效的角色状态');
   const base = pepe * 9;
   const bonus = silver * 75 + m3 * 30;
-  // 使用整数百分数，避免浮点误差影响向下取整。
-  const limit = Math.floor(base * (100 + bonus) / 100);
+  // 使用整数百分数，避免浮点误差影响向上取整。
+  const limit = Math.ceil(base * (100 + bonus) / 100);
   const triggers = Math.ceil(limit / pepe);
   const extra = rabbit * triggers;
   const last = limit - (triggers - 1) * pepe;

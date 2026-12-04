@@ -4,8 +4,8 @@ function calculate({pepe = 1, rabbit = 1, silver = 1, m3 = 1} = {}) {
   if (![1, 2].includes(pepe) || ![rabbit, silver, m3].every(v => [0, 1, 2].includes(v))) throw new RangeError('无效的角色状态');
   const base = pepe * 9;
   const bonus = silver * 75 + m3 * 30;
-  // 使用整数百分数，避免浮点误差影响向下取整。
-  const limit = Math.floor(base * (100 + bonus) / 100);
+  // 使用整数百分数，避免浮点误差影响向上取整。
+  const limit = Math.ceil(base * (100 + bonus) / 100);
   const triggers = Math.ceil(limit / pepe);
   const extra = rabbit * triggers;
   const last = limit - (triggers - 1) * pepe;
@@ -59,7 +59,7 @@ function render() {
   set('efficiency',r.efficiency.toFixed(2)); set('bonus-label',`+${r.bonus}%`); set('bonus-added',`+${r.limit-r.base}`); set('extra',`+${r.extra}`);
   [['base',r.base],['bonus',r.limit-r.base],['extra',r.extra]].forEach(([key,v]) => el(`${key}-bar`).style.width = `${v/r.total*100}%`);
   set('formula',`${r.limit} + ${state.rabbit} × ${r.triggers} = ${r.total}`);
-  set('limit-formula',`佩佩上限 = ⌊${r.base} × (1 + ${state.silver*75}% + ${state.m3*30}%)⌋ = ${r.limit}；触发次数 = ⌈${r.limit} ÷ ${state.pepe}⌉ = ${r.triggers}`);
+  set('limit-formula',`佩佩上限 = ⌈${r.base} × (1 + ${state.silver*75}% + ${state.m3*30}%)⌉ = ${r.limit}；触发次数 = ⌈${r.limit} ÷ ${state.pepe}⌉ = ${r.triggers}`);
   set('last-note', r.last !== state.pepe ? `最后一次：佩佩 ${r.last} 层 ＋ 奶兔 ${state.rabbit} 层 = ${r.final} 层，奶兔完整触发。` : `每次触发：佩佩 ${state.pepe} 层 ＋ 奶兔 ${state.rabbit} 层`);
   document.querySelectorAll('[data-row]').forEach(tr => {const row=rows[Number(tr.dataset.row)];tr.classList.toggle('current',['rabbit','silver','m3'].every(k=>row[k]===state[k]));});
 }
